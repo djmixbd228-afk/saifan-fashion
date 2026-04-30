@@ -119,84 +119,194 @@
         </div>
         <div class="card">
             <img src="https://picsum.photos/seed/p2/400/400">
-            <div class="p-info">
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saifan Fashion House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #00ffcc;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Hind Siliguri', sans-serif;
+            padding-bottom: 80px;
+        }
+
+        /* ঘড়ি ও তারিখ সেকশন - সবার উপরে */
+        #top-header {
+            background: #111;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #333;
+        }
+        #clock {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+        #date-bn {
+            font-size: 16px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* শপ টাইটেল */
+        .shop-title {
+            text-align: center;
+            padding: 20px;
+            color: #ff4d4d;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* ব্যানার */
+        .banner {
+            margin: 10px;
+            padding: 20px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* প্রোডাক্ট গ্রিড */
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 10px;
+            text-align: center;
+        }
+        .price {
+            color: #8884ff;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .btn-group {
+            display: flex;
+            gap: 5px;
+            padding: 5px;
+        }
+        .btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-call { background: #28a745; color: white; }
+        .btn-cart { background: #6f42c1; color: white; }
+
+        /* নিচের নেভিগেশন */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #333;
+        }
+        .nav-item { color: #666; text-align: center; font-size: 12px; }
+        .nav-item.active { color: #7d5fff; }
+    </style>
+</head>
+<body>
+
+    <div id="top-header">
+        <div id="clock">00:00:00 AM</div>
+        <div id="date-bn">লোডিং...</div>
+    </div>
+
+    <div class="shop-title">SAIFAN FASHION HOUSE</div>
+
+    <div class="banner">
+        🔥 ঈদ ধামাকা অফার! সারা দেশে ডেলিভারি।
+    </div>
+
+    <div class="product-container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=400" alt="Dress">
+            <div class="product-info">
+                <div>ডিজিটাল লন থ্রি-পিস</div>
+                <div class="price">৳ ১,৬৫০</div>
+                <div class="btn-group">
+                    <button class="btn btn-call">📞</button>
+                    <button class="btn btn-cart">কার্টে নিন</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=400" alt="Watch">
+            <div class="product-info">
                 <div>স্মার্টওয়াচ প্রো</div>
                 <div class="price">৳ ২,৯০০</div>
-                <div class="btn-action">
-                    <a href="tel:01826373647" class="call-icon-btn"><i class="fas fa-phone-alt"></i></a>
-                    <button class="add-cart" onclick="orderNow('স্মার্টওয়াচ', '৳ ২৯০০')">কার্টে নিন</button>
+                <div class="btn-group">
+                    <button class="btn btn-call">📞</button>
+                    <button class="btn btn-cart">কার্টে নিন</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="catModal" class="modal">
-        <h3 style="margin-top:0; color:var(--primary);">সব ক্যাটাগরি</h3>
-        <div class="modal-item"><i class="fas fa-tshirt"></i> পাঞ্জাবি কালেকশন</div>
-        <div class="modal-item"><i class="fas fa-female"></i> থ্রি-পিস সেট</div>
-        <div class="modal-item"><i class="fas fa-watch"></i> স্মার্টওয়াচ</div>
-        <button onclick="toggleCategory()" style="width:100%; margin-top:15px; padding:10px; border-radius:10px; background:var(--primary); color:white; border:none;">বন্ধ করুন</button>
-    </div>
-
     <div class="bottom-nav">
-        <a href="#" class="nav-item active"><i class="fas fa-home"></i>হোম</a>
-        <div class="nav-item" onclick="toggleCategory()"><i class="fas fa-th-large"></i>ক্যাটাগরি</div>
-        <a href="https://api.whatsapp.com/send?phone=8801826373647&text=আসসালামু আলাইকুম, Saifan Fashion House থেকে আমার কিছু সহায়তা প্রয়োজন।" class="nav-item">
-            <i class="fas fa-headset"></i>হেল্প
-        </a>
+        <div class="nav-item active">🏠<br>হোম</div>
+        <div class="nav-item">📁<br>ক্যাটাগরি</div>
+        <div class="nav-item">🎧<br>হেল্প</div>
     </div>
 
     <script>
-        // ক্যাটাগরি মেনু আসা-যাওয়া করার ফাংশন
-        function toggleCategory() {
-            var modal = document.getElementById("catModal");
-            if (modal.style.display === "block") {
-                modal.style.display = "none";
-            } else {
-                modal.style.display = "block";
-            }
+        function updateClock() {
+            const now = new Date();
+            
+            // সময়
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? '0'+minutes : minutes;
+            seconds = seconds < 10 ? '0'+seconds : seconds;
+            document.getElementById('clock').innerHTML = hours + ":" + minutes + ":" + seconds + " " + ampm;
+
+            // বাংলা তারিখ
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('bn-BD', options);
+            document.getElementById('date-bn').innerHTML = dateString;
         }
 
-        function orderNow(product, price) {
-            let address = prompt("অর্ডার করতে আপনার নাম ও ঠিকানা দিন:");
-            if (address) {
-                let msg = encodeURIComponent(`নতুন অর্ডার:\nপণ্য: ${product}\nদাম: ${price}\nঠিকানা: ${address}`);
-                window.location.href = `https://api.whatsapp.com/send?phone=8801826373647&text=${msg}`;
-            }
-        }
+        setInterval(updateClock, 1000);
+        updateClock();
     </script>
-
 </body>
-    <div id="digital-clock-container" style="text-align: center; padding: 15px; background: #1a1a1a; color: #00ffcc; font-family: 'Hind Siliguri', sans-serif; border-bottom: 2px solid #333;">
-    <div id="clock" style="font-size: 24px; font-weight: bold; margin-bottom: 5px;"></div>
-    <div id="date-bn" style="font-size: 16px;"></div>
-</div>
-
-<script>
-function updateClock() {
-    const now = new Date();
-    
-    // সময় ফরম্যাট (HH:MM:SS)
-    let hours = now.getHours();
-    let minutes = now.getMinutes();
-    let seconds = now.getSeconds();
-    let ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12;
-    hours = hours ? hours : 12; 
-    minutes = minutes < 10 ? '0'+minutes : minutes;
-    seconds = seconds < 10 ? '0'+seconds : seconds;
-    document.getElementById('clock').innerHTML = hours + ":" + minutes + ":" + seconds + " " + ampm;
-
-    // বাংলা তারিখ ও মাস
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    const dateString = now.toLocaleDateString('bn-BD', options);
-    document.getElementById('date-bn').innerHTML = dateString;
-}
-
-// প্রতি সেকেন্ডে আপডেট হবে
-setInterval(updateClock, 1000);
-updateClock(); // শুরুতে একবার রান হবে
-</script>
-
 </html>
 
