@@ -167,4 +167,36 @@
     </script>
 
 </body>
+    <div id="digital-clock-container" style="text-align: center; padding: 15px; background: #1a1a1a; color: #00ffcc; font-family: 'Hind Siliguri', sans-serif; border-bottom: 2px solid #333;">
+    <div id="clock" style="font-size: 24px; font-weight: bold; margin-bottom: 5px;"></div>
+    <div id="date-bn" style="font-size: 16px;"></div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+    
+    // সময় ফরম্যাট (HH:MM:SS)
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+    let ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12; 
+    minutes = minutes < 10 ? '0'+minutes : minutes;
+    seconds = seconds < 10 ? '0'+seconds : seconds;
+    document.getElementById('clock').innerHTML = hours + ":" + minutes + ":" + seconds + " " + ampm;
+
+    // বাংলা তারিখ ও মাস
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    const dateString = now.toLocaleDateString('bn-BD', options);
+    document.getElementById('date-bn').innerHTML = dateString;
+}
+
+// প্রতি সেকেন্ডে আপডেট হবে
+setInterval(updateClock, 1000);
+updateClock(); // শুরুতে একবার রান হবে
+</script>
+
 </html>
+
